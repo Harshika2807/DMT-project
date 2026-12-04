@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voter Verification</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f7f7f7;
+            margin: 0;
+        }
+        header {
+            background: #7a1720;
+            color: white;
+            padding: 20px;
+        }
+        nav {
+            background: white;
+            padding: 18px;
+        }
+        nav a {
+            margin-right: 20px;
+            color: #7a1720;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            background: white;
+            margin: 35px auto;
+            padding: 30px;
+            max-width: 500px;
+            border-radius: 12px;
+        }
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            background: #7a1720;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+        }
+        #result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Smart Election Integrity System</h1>
+        <p>Voter Verification</p>
+    </header>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/verification">Verification</a>
+        <a href="/reports">Reports</a>
+    </nav>
+
+    <div class="container">
+        <h2>Record Verification</h2>
+
+        <p>Enter a record reference for review.</p>
+
+        <form id="verifyForm">
+            <input type="text" id="voterId"
+                placeholder="Enter Voter ID" required>
+
+            <button type="submit">Check Record</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById("verifyForm")
+        .addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            document.getElementById("result").innerHTML =
+                "<p>Record submitted for manual verification. " +
+                "Please check the official records.</p>";
+        });
+    </script>
+</body>
+</html>
