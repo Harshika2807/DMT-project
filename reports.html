@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voter Risk Reports</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f7f7f7;
+            margin: 0;
+        }
+        header {
+            background: #7a1720;
+            color: white;
+            padding: 20px;
+        }
+        nav {
+            background: white;
+            padding: 18px;
+        }
+        nav a {
+            margin-right: 20px;
+            color: #7a1720;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container { padding: 30px; }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 5px solid #e0b800;
+            margin-bottom: 20px;
+        }
+        h2 { color: #7a1720; }
+        button {
+            background: #7a1720;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Smart Election Integrity System</h1>
+    <p>Voter Verification Reports</p>
+</header>
+
+<nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/verification">Verification</a>
+    <a href="/reports">Reports</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>Voter Report Summary</h2>
+        <p>Total Voters: <b id="total">Loading...</b></p>
+        <p>Deceased Record Matches for Review:
+            <b id="deceased">Loading...</b>
+        </p>
+        <p>Duplicate Candidates for Review:
+            <b id="duplicate">Loading...</b>
+        </p>
+        <p>Status: <b id="status">Loading...</b></p>
+        <button onclick="loadReport()">Refresh Report</button>
+    </div>
+
+    <div class="card">
+        <h2>Verification Information</h2>
+        <p>
+            The report identifies records that may require
+            further manual verification.
+        </p>
+        <p>
+            A matching record does not establish voter ineligibility.
+            No record should be removed based only on this report.
+        </p>
+    </div>
+</div>
+
+<script>
+    function loadReport() {
+        fetch("/risk-report")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("total").innerText =
+                data.total_voters ?? 0;
+
+            document.getElementById("deceased").innerText =
+                data.deceased_matches_for_review ?? 0;
+
+            document.getElementById("duplicate").innerText =
+                data.duplicate_candidates_for_review ?? 0;
+
+            document.getElementById("status").innerText =
+                data.status ?? "Manual verification required";
+        })
+        .catch(() => {
+            document.getElementById("status").innerText =
+                "Unable to load report";
+        });
+    }
+
+    loadReport();
+</script>
+
+</body>
+</html>
